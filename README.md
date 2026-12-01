@@ -4,7 +4,7 @@
 
 Detalle	Información
 
-Materia	TAW-251e Desarrollo WEB Backend
+Materia	TAW-251 Desarrollo WEB Backend
 
 Proyecto	Daemon Fitness
 

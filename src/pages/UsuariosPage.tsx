@@ -50,12 +50,19 @@ export default function UsuariosPage() {
     e.preventDefault();
     setError(null);
     try {
-      await crearUsuario(form);
+      await crearUsuario({
+        ...form,
+        // Un correo vacío ("") no pasa @IsEmail en el backend; se manda
+        // como undefined para que sea tratado como "no enviado".
+        usuarioEmail: form.usuarioEmail?.trim() || undefined,
+      });
       setForm(vacio);
       setFortaleza(null);
       await cargar();
     } catch (err: any) {
-      setError(err.response?.data?.message ?? 'Error al guardar');
+      const mensaje = err.response?.data?.message;
+      // Si el backend devuelve varios errores de validación, vienen como arreglo
+      setError(Array.isArray(mensaje) ? mensaje.join('. ') : mensaje ?? 'Error al guardar');
     }
   };
 
@@ -103,6 +110,17 @@ export default function UsuariosPage() {
         </div>
 
         <div style={{ marginBottom: 8 }}>
+          <label>Correo electrónico</label>
+          <input
+            type="email"
+            value={form.usuarioEmail ?? ''}
+            onChange={(e) => setForm({ ...form, usuarioEmail: e.target.value })}
+            required
+            style={{ width: '100%', padding: 6 }}
+          />
+        </div>
+
+        <div style={{ marginBottom: 8 }}>
           <label>Contraseña</label>
           <input
             type="password"
@@ -138,30 +156,34 @@ export default function UsuariosPage() {
         <button type="submit">Crear usuario</button>
       </form>
 
-      <div className="tabla-responsive"><table border={1} cellPadding={8} style={{ borderCollapse: 'collapse', width: '100%' }}>
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>Usuario</th>
-            <th>Rol</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {usuarios.map((u) => (
-            <tr key={u.usuarioId}>
-              <td>
-                {u.usuarioNombre} {u.usuarioApellido}
-              </td>
-              <td>{u.usuarioUsuario}</td>
-              <td>{u.usuarioRol}</td>
-              <td>
-                <button onClick={() => handleEliminar(u.usuarioId)}>Eliminar</button>
-              </td>
+      <div className="tabla-responsive">
+        <table border={1} cellPadding={8} style={{ borderCollapse: 'collapse', width: '100%' }}>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Usuario</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Acciones</th>
             </tr>
-          ))}
-        </tbody>
-      </table></div>
+          </thead>
+          <tbody>
+            {usuarios.map((u) => (
+              <tr key={u.usuarioId}>
+                <td>
+                  {u.usuarioNombre} {u.usuarioApellido}
+                </td>
+                <td>{u.usuarioUsuario}</td>
+                <td>{u.usuarioEmail ?? '-'}</td>
+                <td>{u.usuarioRol}</td>
+                <td>
+                  <button onClick={() => handleEliminar(u.usuarioId)}>Eliminar</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

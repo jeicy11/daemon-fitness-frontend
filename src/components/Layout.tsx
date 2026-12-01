@@ -7,15 +7,6 @@ export default function Layout() {
   const usuario = getUsuarioActual();
   const [sidebarAbierto, setSidebarAbierto] = useState(false);
 
-
-  // CONFIGURACIÓN DEL MENÚ
-  const mostrarPanel = true;
-  const mostrarEquipamiento = true;
-  const mostrarCategorias = true;
-  const mostrarUsuarios = true;
-  const mostrarCreditos = true;
-  // CONFIGURACIÓN DEL MENÚ
-  
   const handleLogout = async () => {
     await logout();
     navigate('/login');
@@ -127,7 +118,7 @@ export default function Layout() {
               cursor: 'pointer',
             }}
           >
-            ✕
+            
           </button>
         </div>
 
@@ -137,45 +128,45 @@ export default function Layout() {
         </div>
 
         <nav>
-  {mostrarPanel && (
-    <NavLink to="/" style={linkStyle} end onClick={cerrarSidebar}>
-      <span>📊</span>
-      <span>Panel</span>
-    </NavLink>
-  )}
+          <NavLink to="/" style={linkStyle} end onClick={cerrarSidebar}>
+            <span>📊</span>
+            <span>Panel</span>
+          </NavLink>
 
-  {mostrarEquipamiento && (
-    <NavLink to="/productos" style={linkStyle} onClick={cerrarSidebar}>
-      <span>🏋️</span>
-      <span>Equipamiento</span>
-    </NavLink>
-  )}
+          <NavLink to="/productos" style={linkStyle} onClick={cerrarSidebar}>
+            <span>🏋️</span>
+            <span>Equipamiento</span>
+          </NavLink>
 
-  {mostrarCategorias && (
-    <NavLink to="/categorias" style={linkStyle} onClick={cerrarSidebar}>
-      <span>📁</span>
-      <span>Categorías</span>
-    </NavLink>
-  )}
+          <NavLink to="/categorias" style={linkStyle} onClick={cerrarSidebar}>
+              <span>📁</span>
+            <span>Categorías</span>
+          </NavLink>
 
-  {mostrarUsuarios && usuario?.rol === 'Administrador' && (
-    <NavLink to="/usuarios" style={linkStyle} onClick={cerrarSidebar}>
-      <span>👥</span>
-      <span>Usuarios</span>
-    </NavLink>
-  )}
+          {usuario?.rol === 'Administrador' && (
+            <NavLink to="/usuarios" style={linkStyle} onClick={cerrarSidebar}>
+              <span>👥</span>
+              <span>Usuarios</span>
+            </NavLink>
+          )}
 
-  {mostrarCreditos && (
-    <NavLink to="/creditos" style={linkStyle} onClick={cerrarSidebar}>
-      <span>💳</span>
-      <span>Créditos</span>
-    </NavLink>
-  )}
-</nav>
+                
+
+          <NavLink to="/creditos" style={linkStyle} onClick={cerrarSidebar}>
+            <span>💳</span>
+            <span>Créditos</span>
+          </NavLink>
+        </nav>
+
         
-
         {/* PARTE INFERIOR */}
-        <div style={{ marginTop: 'auto', borderTop: '1px solid #1e293b', paddingTop: 20 }}>
+          <div style={{
+            marginTop: 'auto',
+            borderTop: '1px solid #1e293b',
+            paddingTop: 12,
+            paddingBottom: 30
+          }}>
+            
           <div style={{ background: '#1e293b', borderRadius: 12, padding: 14, marginBottom: 12 }}>
             <div style={{ fontSize: 12, color: '#64748b', marginBottom: 5 }}>SESIÓN ACTIVA</div>
             <div style={{ fontSize: 14, fontWeight: 600, color: '#ffffff' }}>{usuario?.nombre || 'Usuario'}</div>

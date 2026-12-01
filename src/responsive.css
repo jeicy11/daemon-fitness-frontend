@@ -8,18 +8,6 @@ body {
   margin: 0;
 }
 
-/* tiene su propio scroll interno.
-   Así el botón "Cerrar sesión" siempre se puede alcanzar. */
-.sidebar-daemon {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh; /* en celulares excluye la barra de direcciones del navegador */
-  min-height: 0 !important; /* anula el minHeight: 100vh del estilo en línea */
-  overflow-y: auto;
-  flex-shrink: 0;
-  padding-bottom: 24px !important;
-}
 
 
 /* Fondo oscuro semitransparente detrás del sidebar en móvil */
